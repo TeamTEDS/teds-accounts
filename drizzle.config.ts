@@ -1,6 +1,7 @@
 import { defineConfig } from "drizzle-kit";
 import fs from "node:fs";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 
 function getLocalD1DB() {
   const basePath = path.resolve(".wrangler");
@@ -30,7 +31,7 @@ export default defineConfig({
       }
     : {
         dbCredentials: {
-          url: getLocalD1DB(),
+          url: pathToFileURL(getLocalD1DB()).href,
         },
       }),
 });
