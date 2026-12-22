@@ -2,11 +2,12 @@ import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { betterAuth } from "better-auth";
 import { withCloudflare } from "better-auth-cloudflare";
 import { drizzleAdapter } from "@better-auth/drizzle-adapter";
-import { openAPI, admin } from "better-auth/plugins";
+import { openAPI, admin as adminPlugin } from "better-auth/plugins";
 import type { D1Database } from "@cloudflare/workers-types";
 import { getDb } from "../db";
 import { emailHarmony } from "better-auth-harmony";
 import { nextCookies } from "better-auth/next-js";
+import { ac, user, emailReviewer, admin } from "@/auth/permissions";
 
 // Define an asynchronous function to build your auth configuration
 async function authBuilder() {
@@ -92,7 +93,18 @@ async function authBuilder() {
           max: 100,
           storage: "database",
         },
-        plugins: [openAPI(), emailHarmony(), admin(), nextCookies()],
+        plugins: [
+          openAPI(),
+          emailHarmony(), 
+          adminPlugin({
+            ac,
+            roles: {
+              user,
+              emailReviewer,
+              admin
+            }
+          }),
+          nextCookies()],
       }
     ),
   });
@@ -135,7 +147,17 @@ export const auth = betterAuth({
       },
     },
     {
-      plugins: [openAPI(), emailHarmony(), admin()],
+      plugins: [
+        openAPI(),
+        emailHarmony(),
+        adminPlugin({
+        ac,
+        roles: {
+          user,
+          emailReviewer,
+          admin
+        }})
+      ],
       socialProviders: {
           google: {
             clientId: process.env.GOOGLE_CLIENT_ID as string,
