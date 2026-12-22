@@ -92,7 +92,7 @@ async function authBuilder() {
           max: 100,
           storage: "database",
         },
-        plugins: [openAPI(), emailHarmony(), nextCookies(), admin()],
+        plugins: [openAPI(), emailHarmony(), admin(), nextCookies()],
       }
     ),
   });
