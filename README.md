@@ -36,35 +36,31 @@ It is built using:
 
 ## Getting Started
 
-First, run the development server:
+Run dev server:
 
 ```bash
 npm run dev
 # or
-yarn dev
-# or
-pnpm dev
-# or
 bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in a browser
+Open [http://localhost:3000](http://localhost:3000)
 
 ## Authentication Scripts
 
 Our package provides several scripts to help manage authentication:
 
-- `bun auth:generate`: Generates the Drizzle schema for Better Auth based on the configuration in `src/auth/index.ts`. The output is saved to `src/db/auth.schema.ts`.
-- `bun auth:format`: Formats the generated `auth.schema.ts` file using Prettier.
-- `bun auth:update`: A convenience script that runs both `auth:generate` and `auth:format` in sequence.
+- `bun auth:generate`: Generates the Drizzle schema
+- `bun auth:format`: Formats `auth.schema.ts`
+- `bun auth:update`: A runs both `auth:generate` and `auth:format`
 
 ## Database Management
 
-- `bun db:generate`: Generates SQL migration files based on changes in the Drizzle schema (defined in `src/db/schema.ts` and the generated `src/db/auth.schema.ts`).
+- `bun db:generate`: Generates SQL migration files
 - `bun db:migrate:dev`: Applies pending migrations to the local D1 database.
 - `bun db:migrate:prod`: Applies pending migrations to the remote/production D1 database.
-- `bun db:studio:dev`: Starts Drizzle Studio, a local GUI for browsing the local D1 database.
-- `bun db:studio:prod`: Starts Drizzle Studio for the remote/production D1 database.
+- `bun db:studio:dev`: Starts Drizzle Studio (local).
+- `bun db:studio:prod`: Starts Drizzle Studio (prod).
 
 ## Deployment Scripts
 
@@ -77,8 +73,8 @@ Deploy to Cloudflare:
 ## Additional Scripts
 
 - `bun build`: Creates an optimized production build.
-- `bun clean`: Removes build artifacts, cached files, and `node_modules`.
-- `bun clean-deploy`: Cleans the project, reinstalls dependencies, and then deploys.
+- `bun clean`: Cleans files that aren't needed
+- `bun clean-deploy`: Cleans, reinstalls and deploys
 - `bun format`: Formats all project files using Prettier.
 - `bun lint`: Lints the project using Next.js's built-in ESLint configuration.
 
@@ -93,7 +89,7 @@ For production deployment, set the following via `wrangler.toml` `[vars]` or Clo
 
 ## Credits / Disclosure
 
-The getting started / dev part of the README was taken from [`better-auth-cloudflare`](https://github.com/zpg6/better-auth-cloudflare).
+The some the README was taken from [`better-auth-cloudflare`](https://github.com/zpg6/better-auth-cloudflare).
 
 [Purelymail](https://purelymail.com/) - The email hosting I use and will use the API to manage accounts. Had to place this here because the email service is great, especially for the price.
 
