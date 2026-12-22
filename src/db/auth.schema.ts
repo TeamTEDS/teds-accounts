@@ -5,7 +5,9 @@ export const users = sqliteTable("users", {
   id: text("id").primaryKey(),
   name: text("name").notNull(),
   email: text("email").notNull().unique(),
-  emailVerified: integer("email_verified", { mode: "boolean" }).default(false).notNull(),
+  emailVerified: integer("email_verified", { mode: "boolean" })
+    .default(false)
+    .notNull(),
   image: text("image"),
   createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull(),
   updatedAt: integer("updated_at", { mode: "timestamp_ms" })
@@ -43,7 +45,7 @@ export const sessions = sqliteTable(
     longitude: text("longitude"),
     impersonatedBy: text("impersonated_by"),
   },
-  table => [index("sessions_userId_idx").on(table.userId)]
+  (table) => [index("sessions_userId_idx").on(table.userId)],
 );
 
 export const accounts = sqliteTable(
@@ -71,7 +73,7 @@ export const accounts = sqliteTable(
       .$onUpdate(() => new Date())
       .notNull(),
   },
-  table => [index("accounts_userId_idx").on(table.userId)]
+  (table) => [index("accounts_userId_idx").on(table.userId)],
 );
 
 export const verifications = sqliteTable(
@@ -86,7 +88,7 @@ export const verifications = sqliteTable(
       .$onUpdate(() => new Date())
       .notNull(),
   },
-  table => [index("verifications_identifier_idx").on(table.identifier)]
+  (table) => [index("verifications_identifier_idx").on(table.identifier)],
 );
 
 export const userFiles = sqliteTable("user_files", {
@@ -112,21 +114,21 @@ export const usersRelations = relations(users, ({ many }) => ({
 }));
 
 export const sessionsRelations = relations(sessions, ({ one }) => ({
-  users: one(users, {
+  user: one(users, {
     fields: [sessions.userId],
     references: [users.id],
   }),
 }));
 
 export const accountsRelations = relations(accounts, ({ one }) => ({
-  users: one(users, {
+  user: one(users, {
     fields: [accounts.userId],
     references: [users.id],
   }),
 }));
 
 export const userFilesRelations = relations(userFiles, ({ one }) => ({
-  users: one(users, {
+  user: one(users, {
     fields: [userFiles.userId],
     references: [users.id],
   }),
