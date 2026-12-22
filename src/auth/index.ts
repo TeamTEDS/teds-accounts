@@ -147,6 +147,13 @@ export const auth = betterAuth({
             allowDifferentEmails: true
         }
       },
+      verification: {
+          storeInDatabase: true,
+      },
+      rateLimit: {
+          enabled: true,
+          storage: "database",
+      },
     },
   ),
 
