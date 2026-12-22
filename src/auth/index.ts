@@ -83,10 +83,14 @@ async function authBuilder() {
           }
         },
         trustedOrigins: (cfCtx.env.BETTER_AUTH_TRUSTED_ORIGINS ?? "").split(",").filter(Boolean),
+        verification: {
+          storeInDatabase: true,
+        },
         rateLimit: {
           enabled: true,
           window: 60,
           max: 100,
+          storage: "database",
         },
         plugins: [openAPI(), emailHarmony(), nextCookies(), admin()],
       }
